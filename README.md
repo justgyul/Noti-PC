@@ -3,7 +3,7 @@
 Windows 오른쪽 아래에 뜨는 알림 팝업을 새 디자인과 움직임으로 보여 주는 앱이에요.
 알림은 알림 센터에도 그대로 쌓여요.
 
-### [⬇ 다운로드](https://github.com/justgyul/Noti-PC/releases/download/v1.2.4/notidesign-setup-1.2.4.exe)
+### [⬇ 다운로드](https://github.com/justgyul/Noti-PC/releases/download/v1.1.0/notidesign-setup-1.1.0.exe)
 
 받은 파일을 실행하면 바로 설치되고 설정 창이 열려요.
 **새 팝업 알림 사용**을 켜면 시작돼요.
