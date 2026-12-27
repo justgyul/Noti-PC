@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NotiDesign PC</title>
+<meta name="description" content="Windows 오른쪽 아래에 뜨는 알림을 새 디자인과 움직임으로 보여 주는 앱">
+<meta property="og:title" content="NotiDesign PC">
+<meta property="og:site_name" content="NotiDesign PC">
+<meta property="og:description" content="Windows 알림이 새 모습으로 떠요. 알림 센터에도 그대로 쌓여요.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://justgyul.github.io/Noti-PC/">
+<meta property="og:image" content="https://justgyul.github.io/Noti-PC/card.png">
+<meta property="og:image:width" content="1800">
+<meta property="og:image:height" content="836">
+<meta property="og:image:alt" content="밝은 설정 창, 어두운 설정 창, 바탕 화면에 쌓인 알림">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#DB3F00">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+:root{--bg:#F4F4F4;--card:#fff;--ink:#242529;--body:#4B4C52;--line:#DCDCDF;--accent:#C43B00;--hero:#DB3F00;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#17181A;--card:#242529;--ink:#F4F4F4;--body:#C2C1C7;--line:#36373C;--accent:#FF8A5C;--hero:#B93600}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--body);font:500 17px/1.65 Pretendard,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:break-word}
+.wrap{width:min(1040px,100% - 48px);margin:0 auto}
+h1,h2,h3,p,ol,dl,dd,figure{margin:0;padding:0}
+h1,h2,h3{color:var(--ink);font-weight:600;text-wrap:balance}
+a{color:var(--accent);text-underline-offset:3px}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+
+header{background:var(--hero);color:#fff;overflow:hidden}
+header .wrap{display:grid;grid-template-columns:1fr 1.05fr;gap:0 56px;align-items:end}
+.intro{padding:72px 0;align-self:center}
+.name{display:flex;align-items:center;gap:12px;font-size:18px;font-weight:600}
+.name img{width:48px;height:48px;border-radius:13px;background:#fff;padding:2px}
+h1{color:#fff;font-size:clamp(32px,4.3vw,50px);line-height:1.22;letter-spacing:-.025em;margin:26px 0 14px}
+.get{display:inline-flex;align-items:center;justify-content:center;min-height:58px;margin:28px 0 12px;padding:0 34px;border-radius:29px;background:#fff;color:#242529;font-size:18px;font-weight:600;text-decoration:none;transition:transform .2s cubic-bezier(.22,1,.36,1)}
+.get:active{transform:scale(.96)}
+.meta{font-size:15px}
+
+.desk{position:relative;height:500px;margin-top:56px;border-radius:28px 28px 0 0;background:#FFCBB3;overflow:hidden}
+.desk>s{position:absolute;border-radius:50%}
+.desk>s:nth-of-type(1){width:430px;height:430px;right:-120px;top:-170px;background:#FF9F6B}
+.desk>s:nth-of-type(2){width:300px;height:300px;left:-130px;top:90px;background:#FF7E4A}
+.desk>s:nth-of-type(3){width:340px;height:340px;right:-90px;top:220px;background:#FFB44F}
+.bar{position:absolute;inset:auto 0 0;height:48px;padding:7px 18px;background:#FFE9DF;color:#242529;font-size:12.5px;line-height:17px;text-align:right}
+.stack{position:absolute;right:14px;bottom:58px;width:min(384px,100% - 28px);display:grid;gap:9px}
+.note{display:grid;grid-template-columns:42px 1fr auto;gap:0 16px;align-items:center;min-height:74px;padding:13px 21px 13px 18px;border-radius:29px;background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);box-shadow:0 8px 22px rgba(80,20,0,.18);color:#3A3B40;font-size:14.5px;line-height:1.36;animation:rise .6s cubic-bezier(.22,1,.36,1) both}
+.note:nth-child(2){animation-delay:.35s}.note:nth-child(3){animation-delay:.7s}
+.note b{display:block;color:#242529;font-weight:700}
+.note time{align-self:start;padding-top:1px;font-size:12.5px;color:#55565C}
+.note svg{width:42px;height:42px}
+@keyframes rise{from{transform:translateY(240px);opacity:0}}
+
+section{padding:84px 0 0}
+main h2{font-size:clamp(26px,3vw,34px);line-height:1.3;letter-spacing:-.02em;margin-bottom:12px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 64px;margin-top:28px}
+.two>*{min-width:0}
+.feats div{padding:18px 0;border-top:1px solid var(--line)}
+dt{color:var(--ink);font-size:18px;font-weight:600;margin-bottom:2px}
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:32px}
+.shots img{display:block;width:100%;max-width:540px;height:auto;border-radius:28px;border:1px solid var(--line)}
+.box{background:var(--card);border-radius:24px;padding:32px 36px}
+.box h2{margin-bottom:10px}.box p{max-width:44em}
+b,.path{color:var(--ink);font-weight:600}
+.steps{list-style:none;counter-reset:s;margin-top:20px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:32px 1fr;gap:0 14px;padding:14px 0;max-width:44em}
+.steps li::before{content:counter(s);width:32px;height:32px;border-radius:50%;background:var(--hero);color:#fff;display:grid;place-items:center;font-size:15px;font-weight:600}
+.note-box{margin-top:24px}.note-box h3{font-size:19px;margin-bottom:4px}
+footer{margin-top:84px;padding:32px 0 56px;border-top:1px solid var(--line);font-size:15px}
+footer p+p{margin-top:6px}
+
+@media(max-width:800px){
+ header .wrap,.two,.shots{grid-template-columns:1fr}
+ .intro{padding:36px 0 0}.get{width:100%}
+ .desk{height:380px;margin-top:36px}
+ section{padding-top:60px}.box{padding:26px 22px}
+}
+@media(prefers-reduced-motion:reduce){.note{animation:none}.get{transition:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="intro">
+<p class="name"><img src="icon.svg" alt="">NotiDesign PC</p>
+<h1>Windows 알림이<br>새 모습으로 떠요</h1>
+<p>화면 구석에 뜨는 알림을 새 디자인과 움직임으로 바꿔요.<br>알림 센터에도 그대로 쌓여요.</p>
+<a class="get" href="https://github.com/justgyul/Noti-PC/releases/download/v1.1.0/notidesign-setup-1.1.0.exe">Windows용 다운로드</a>
+<p class="meta">v1.1, 0.7MB. Windows 11</p>
+</div>
+<figure class="desk" role="img" aria-label="바탕 화면 오른쪽 아래에 알림 세 개가 차례로 쌓이는 예시 그림">
+<s></s><s></s><s></s>
+<div class="stack">
+<div class="note"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="11" fill="#10A693"/><rect x="10" y="11" width="20" height="19" rx="4" fill="#fff"/><path fill="#10A693" d="M10 15.5h20v2H10zM20 20.5h6v6h-6z"/></svg><span><b>치과 예약</b>오늘 오후 4:30, 잊지 마세요</span><time>오후 3:30</time></div>
+<div class="note"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="11" fill="#B9773A"/><rect x="9" y="11" width="22" height="6" rx="2" fill="#fff"/><path d="M11 19h18v8a3 3 0 0 1-3 3H14a3 3 0 0 1-3-3z" fill="#fff"/><rect x="16.5" y="21.5" width="7" height="2.4" rx="1.2" fill="#B9773A"/></svg><span><b>택배가 도착했어요</b>문 앞에 두고 갑니다.</span><time>오후 7:49</time></div>
+<div class="note"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="11" fill="#2F6BFF"/><path d="M13 11h14a4 4 0 0 1 4 4v7a4 4 0 0 1-4 4h-7l-5 4.5V26h-2a4 4 0 0 1-4-4v-7a4 4 0 0 1 4-4z" fill="#fff"/></svg><span><b>엄마</b>저녁에 뭐 먹을래?</span><time>오후 7:50</time></div>
+</div>
+<div class="bar">오후 7:50<br>2026-12-27</div>
+</figure>
+</div></header>
+
+<main class="wrap">
+<section>
+<h2>떠 있는 알림을 바로 다뤄요</h2>
+<div class="two">
+<dl class="feats">
+<div><dt>누르면 앱이 열려요</dt><dd>알림을 보낸 앱으로 바로 가요.</dd></div>
+<div><dt>마우스를 올리면 펼쳐져요</dt><dd>긴 내용도 끝까지 볼 수 있고, 보는 동안에는 사라지지 않아요.</dd></div>
+<div><dt>아래로 밀면 닫혀요</dt><dd>알림을 위쪽에 띄웠다면 위로 밀어 주세요.</dd></div>
+</dl>
+<dl class="feats">
+<div><dt>오른쪽 클릭으로 앱마다 끄기</dt><dd>그 앱의 팝업만 꺼지고, 알림 센터에는 계속 쌓여요.</dd></div>
+<div><dt>단축키로 한 번에</dt><dd>Ctrl+Alt+X로 모두 밀고, Ctrl+Alt+D로 방해 금지를 켜요. 다른 키로 바꿀 수 있어요.</dd></div>
+<div><dt>게임과 발표 중에는 조용히</dt><dd>전체 화면이 끝나면 그동안 온 알림을 모아서 알려 줘요.</dd></div>
+</dl>
+</div>
+</section>
+
+<section>
+<h2>모양과 움직임을 고를 수 있어요</h2>
+<p>설정을 바꾸면 알림이 바로 떠서 어떻게 보이는지 알려 줘요.</p>
+<div class="shots">
+<img src="settings-light.png" width="540" height="716" alt="밝은 설정 창. 모니터, 알림 위치, 최대 개수, 내용 가리기, 팝업을 끈 앱을 정하는 알림 설정이 펼쳐져 있다">
+<img src="settings-dark.png" width="540" height="716" alt="어두운 설정 창. 색상, 시간 표시, 애니메이션, 크기, 블러 강도, 표시 시간을 정하는 알림 팝업 디자인이 펼쳐져 있다">
+</div>
+</section>
+
+<section>
+<h2>설치하는 방법</h2>
+<ol class="steps">
+<li><p>받은 파일을 실행해 주세요. 바로 설치되고 설정 창이 열려요.</p></li>
+<li><p><b>새 팝업 알림 사용</b>을 켜 주세요. 이제 알림이 새 모습으로 떠요.</p></li>
+<li><p>컴퓨터를 켤 때마다 쓰려면 <b>Windows 시작 시 자동 실행</b>도 켜 주세요.</p></li>
+</ol>
+<div class="box note-box">
+<h3>'Windows의 PC 보호' 창이 나온다면</h3>
+<p>이 앱에는 유료 게시자 인증이 없어서 처음 실행할 때 나올 수 있어요. 이 페이지에서 받은 파일이 맞다면 <span class="path">추가 정보 → 실행</span>을 눌러 주세요.</p>
+</div>
+</section>
+
+<section>
+<div class="box">
+<h2>알림은 컴퓨터 밖으로 나가지 않아요</h2>
+<p>알림 내용은 보여 주는 데만 쓰고 저장하지 않아요. 인터넷은 새 버전을 확인하고 받을 때만 써요. 이때 앱 파일이 있는 GitHub에 IP 주소 같은 접속 정보가 전달될 수 있어요.</p>
+</div>
+</section>
+</main>
+
+<footer><div class="wrap">
+<p>새 버전은 앱 설정의 '업데이트 확인'에서 바로 받을 수 있어요.</p>
+<p><a href="https://github.com/justgyul/Noti-PC">사용법 자세히 보기</a> · <a href="https://github.com/justgyul/Noti-PC/issues">의견 보내기</a> · <a href="https://justgyul.github.io/Noti/">갤럭시용 앱 보기</a></p>
+</div></footer>
+</body>
+</html>
